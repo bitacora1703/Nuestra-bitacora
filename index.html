@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Bitácora ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #faf6f2;
+            --card-bg: #ffffff;
+            --text-main: #2c2825;
+            --text-muted: #6e655f;
+            --accent: #b87d6b;
+            --border-subtle: #e8dfd8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem 1.2rem;
+            background-image: radial-gradient(#e3d7ce 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .container { max-width: 680px; width: 100%; }
+
+        header { text-align: center; margin-bottom: 2rem; }
+
+        .date-tag {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 6px;
+            box-shadow: 0 10px 28px rgba(44, 40, 37, 0.05);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 1.5rem;
+        }
+
+        .thread { display: flex; flex-direction: column; gap: 1.2rem; }
+
+        .msg-bubble {
+            padding: 1.1rem 1.25rem;
+            border-radius: 6px;
+            background: #fcf9f6;
+            border-left: 2px solid var(--accent);
+        }
+
+        .msg-bubble.alt {
+            background: #f6f2ee;
+            border-left-color: #8c7b70;
+        }
+
+        .msg-meta {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+
+        .msg-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.38rem;
+            white-space: pre-line;
+            color: var(--text-main);
+        }
+
+        .msg-photo {
+            margin-top: 0.9rem;
+            background: var(--card-bg);
+            padding: 0.6rem 0.6rem 1.1rem 0.6rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            max-width: 340px;
+        }
+
+        .msg-photo img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .msg-photo-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        .form-group { margin-top: 1rem; }
+
+        label {
+            display: block;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="file"], textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        textarea { min-height: 75px; resize: vertical; }
+
+        .btn {
+            margin-top: 0.85rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.72rem 1.35rem;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            margin-left: 0.4rem;
+        }
+
+        .status-msg {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .library-section {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .library-header { text-align: center; margin-bottom: 1.5rem; }
+
+        .library-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.95rem;
+            font-weight: 600;
+        }
+
+        .archive-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+        }
+
+        .archive-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.1rem 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .archive-date {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            display: block;
+        }
+
+        .archive-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .archive-body {
+            display: none;
+            padding: 1rem 1.3rem 1.5rem 1.3rem;
+            border-top: 1px solid #f2ece6;
+        }
+
+        .archive-item.active .archive-body { display: block; }
+
+        .actions-bar { text-align: center; margin-top: 1.5rem; }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin: 0 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="active-area">
+            <header>
+                <span class="date-tag">Cargando...</span>
+                <h1>Un momento</h1>
+            </header>
+        </div>
+
+        <div class="actions-bar">
+            <button class="link-btn" onclick="togglePanel('new-series-card')">Iniciar nueva serie</button>
+            <button class="link-btn" onclick="togglePanel('profile-card')">Cambiar mi nombre, clave o correo</button>
+        </div>
+
+        <div class="card" id="new-series-card" style="display: none; margin-top: 1rem;">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;">Iniciar una nueva serie</h3>
+            <div class="form-group">
+                <label>Tu clave</label>
+                <input type="password" id="series-key" placeholder="Tu clave">
+            </div>
+            <div class="form-group">
+                <label>Título o tema de la serie</label>
+                <input type="text" id="series-title" placeholder="Ej. Primera nota">
+            </div>
+            <div class="form-group">
+                <label>Primera nota breve</label>
+                <textarea id="series-text" placeholder="Escribe algo breve..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Foto opcional</label>
+                <input type="file" id="series-file" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Descripción de la foto (opcional)</label>
+                <input type="text" id="series-photo-desc" placeholder="Descripción de la foto">
+            </div>
+            <button class="btn" onclick="iniciarSerie()">Iniciar y notificar</button>
+            <div class="status-msg" id="series-status"></div>
+        </div>
+
+        <div class="card" id="profile-card" style="display: none; margin-top: 1rem;">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;">Actualizar mis datos de acceso</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">
+                Tus notas y respuestas anteriores se conservan intactas.
+            </p>
+            <div class="form-group">
+                <label>Tu clave actual (o temporal)</label>
+                <input type="password" id="prof-current-key" placeholder="Clave actual">
+            </div>
+            <div class="form-group">
+                <label>Nuevo nombre visible (opcional)</label>
+                <input type="text" id="prof-new-name" placeholder="Cómo quieres que aparezca tu nombre">
+            </div>
+            <div class="form-group">
+                <label>Nueva contraseña (opcional)</label>
+                <input type="password" id="prof-new-key" placeholder="Deja vacío si no quieres cambiarla">
+            </div>
+            <div class="form-group">
+                <label>Nuevo correo para notificaciones (opcional)</label>
+                <input type="email" id="prof-new-email" placeholder="tu_correo@ejemplo.com">
+            </div>
+            <button class="btn" onclick="actualizarPerfil()">Guardar cambios</button>
+            <div class="status-msg" id="prof-status"></div>
+        </div>
+
+        <section class="library-section" id="library-section" style="display: none;">
+            <div class="library-header">
+                <h2>Biblioteca de conversaciones</h2>
+            </div>
+            <div id="archive-list"></div>
+        </section>
+    </div>
+
+    <script>
+        const API_URL = "PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT";
+
+        function obtenerClaveGuardada() {
+            return localStorage.getItem("bitacora_clave") || "";
+        }
+
+        function guardarClaveLocal(clave) {
+            if (clave) localStorage.setItem("bitacora_clave", clave.trim());
+        }
+
+        function procesarImagenArchivo(file, maxAncho = 1100, calidad = 0.82) {
+            return new Promise((resolve, reject) => {
+                if (!file) return resolve(null);
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxAncho) {
+                            h = Math.round((h * maxAncho) / w);
+                            w = maxAncho;
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const mime = "image/jpeg";
+                        resolve({ base64: canvas.toDataURL(mime, calidad), mime });
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function cargarDatos() {
+            const area = document.getElementById("active-area");
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error || "Error al cargar");
+                renderActiva(data.abierta);
+                renderBiblioteca(data.cerradas || []);
+            } catch (err) {
+                area.innerHTML = `<div class="card"><p>No se pudo cargar: ${err.message}</p></div>`;
+            }
+        }
+
+        function renderMensajesHtml(mensajes) {
+            if (!mensajes || !mensajes.length) return "<p>Sin mensajes aún.</p>";
+            const primerAutor = mensajes[0].autor;
+            return `<div class="thread">` + mensajes.map(m => {
+                const fotoHtml = m.fotoUrl ? `
+                    <div class="msg-photo">
+                        <img src="${m.fotoUrl}" alt="${m.descripcionFoto || "Foto"}" loading="lazy">
+                        ${m.descripcionFoto ? `<p class="msg-photo-desc">${m.descripcionFoto}</p>` : ""}
+                    </div>
+                ` : "";
+
+                return `
+                    <div class="msg-bubble ${m.autor !== primerAutor ? 'alt' : ''}">
+                        <div class="msg-meta">
+                            <span>${m.autor}</span>
+                            <span>${m.hora || ""}</span>
+                        </div>
+                        ${m.texto ? `<div class="msg-text">${m.texto}</div>` : ""}
+                        ${fotoHtml}
+                    </div>
+                `;
+            }).join("") + `</div>`;
+        }
+
+        function renderActiva(conv) {
+            const area = document.getElementById("active-area");
+            const claveGuardada = obtenerClaveGuardada();
+
+            if (!conv) {
+                area.innerHTML = `
+                    <header>
+                        <span class="date-tag">Hoy</span>
+                        <h1>Aún no inicia la serie de hoy</h1>
+                    </header>
+                    <div class="card" style="text-align:center;">
+                        <p style="color:var(--text-muted);">Cualquiera de los dos puede iniciar una nueva conversación abajo.</p>
+                    </div>
+                `;
+                document.getElementById("new-series-card").style.display = "block";
+                document.getElementById("series-key").value = claveGuardada;
+                return;
+            }
+
+            area.innerHTML = `
+                <header>
+                    <span class="date-tag">${conv.fecha} · Iniciada por ${conv.iniciadoPor}</span>
+                    <h1>${conv.serie}</h1>
+                </header>
+                <main class="card">
+                    ${renderMensajesHtml(conv.mensajes)}
+                    <div class="form-group" style="margin-top:1.6rem; padding-top:1.2rem; border-top:1px solid var(--border-subtle);">
+                        <label>Tu clave</label>
+                        <input type="password" id="reply-key" value="${claveGuardada}" placeholder="Tu clave">
+                    </div>
+                    <div class="form-group">
+                        <label>¿Quieres responder? Escribe aquí</label>
+                        <textarea id="reply-text" placeholder="Escribe tu respuesta o nota breve..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Foto opcional</label>
+                        <input type="file" id="reply-file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción de la foto (opcional)</label>
+                        <input type="text" id="reply-photo-desc" placeholder="Agrega una descripción">
+                    </div>
+                    <button class="btn" onclick="enviarMensaje()">Responder y notificar</button>
+                    <button class="btn btn-secondary" onclick="cerrarConversacion()">Cerrar día</button>
+                    <div class="status-msg" id="reply-status"></div>
+                </main>
+            `;
+        }
+
+        function renderBiblioteca(cerradas) {
+            const section = document.getElementById("library-section");
+            const list = document.getElementById("archive-list");
+            list.innerHTML = "";
+
+            if (!cerradas.length) {
+                section.style.display = "none";
+                return;
+            }
+
+            section.style.display = "block";
+            cerradas.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "archive-item";
+                div.innerHTML = `
+                    <button class="archive-trigger" onclick="this.parentElement.classList.toggle('active')">
+                        <div>
+                            <span class="archive-date">${item.fecha} · Por ${item.iniciadoPor || "ambos"}</span>
+                            <span class="archive-title">${item.serie}</span>
+                        </div>
+                        <span>+</span>
+                    </button>
+                    <div class="archive-body">
+                        ${renderMensajesHtml(item.mensajes)}
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function enviarMensaje() {
+            const status = document.getElementById("reply-status");
+            const clave = document.getElementById("reply-key").value.trim();
+            const texto = document.getElementById("reply-text").value.trim();
+            const descripcionFoto = document.getElementById("reply-photo-desc").value.trim();
+            const file = document.getElementById("reply-file").files[0];
+            guardarClaveLocal(clave);
+            status.textContent = "Enviando...";
+
+            try {
+                const imgData = await procesarImagenArchivo(file);
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        accion: "enviar_mensaje",
+                        clave,
+                        texto,
+                        descripcionFoto,
+                        fotoBase64: imgData ? imgData.base64 : "",
+                        fotoMime: imgData ? imgData.mime : ""
+                    })
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error);
+                status.textContent = "Respuesta enviada y notificada.";
+                renderActiva(data.datos.abierta);
+                renderBiblioteca(data.datos.cerradas || []);
+            } catch (err) {
+                status.textContent = "Error: " + err.message;
+            }
+        }
+
+        async function iniciarSerie() {
+            const status = document.getElementById("series-status");
+            const clave = document.getElementById("series-key").value.trim();
+            const file = document.getElementById("series-file").files[0];
+            guardarClaveLocal(clave);
+            status.textContent = "Iniciando conversación...";
+
+            try {
+                const imgData = await procesarImagenArchivo(file);
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        accion: "iniciar_serie",
+                        clave,
+                        serie: document.getElementById("series-title").value,
+                        texto: document.getElementById("series-text").value,
+                        descripcionFoto: document.getElementById("series-photo-desc").value,
+                        fotoBase64: imgData ? imgData.base64 : "",
+                        fotoMime: imgData ? imgData.mime : ""
+                    })
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error);
+                status.textContent = "Conversación iniciada y notificación enviada.";
+                document.getElementById("new-series-card").style.display = "none";
+                renderActiva(data.datos.abierta);
+                renderBiblioteca(data.datos.cerradas || []);
+            } catch (err) {
+                status.textContent = "Error: " + err.message;
+            }
+        }
+
+        async function actualizarPerfil() {
+            const status = document.getElementById("prof-status");
+            const claveActual = document.getElementById("prof-current-key").value.trim();
+            const nuevoNombre = document.getElementById("prof-new-name").value.trim();
+            const nuevaClave = document.getElementById("prof-new-key").value.trim();
+            const nuevoCorreo = document.getElementById("prof-new-email").value.trim();
+            status.textContent = "Guardando cambios...";
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        accion: "actualizar_perfil",
+                        claveActual,
+                        nuevoNombre,
+                        nuevaClave,
+                        nuevoCorreo
+                    })
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error);
+
+                guardarClaveLocal(nuevaClave || claveActual);
+                status.textContent = "Datos actualizados sin perder tu historial.";
+                document.getElementById("prof-current-key").value = "";
+                document.getElementById("prof-new-name").value = "";
+                document.getElementById("prof-new-key").value = "";
+                document.getElementById("prof-new-email").value = "";
+                renderActiva(data.datos.abierta);
+                renderBiblioteca(data.datos.cerradas || []);
+            } catch (err) {
+                status.textContent = "Error: " + err.message;
+            }
+        }
+
+        async function cerrarConversacion() {
+            const status = document.getElementById("reply-status");
+            const clave = document.getElementById("reply-key").value.trim();
+            guardarClaveLocal(clave);
+            status.textContent = "Cerrando día...";
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ accion: "cerrar_ahora", clave })
+                });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error);
+                renderActiva(data.datos.abierta);
+                renderBiblioteca(data.datos.cerradas || []);
+            } catch (err) {
+                status.textContent = "Error: " + err.message;
+            }
+        }
+
+        function togglePanel(id) {
+            const panel = document.getElementById(id);
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+            if (id === "new-series-card") {
+                document.getElementById("series-key").value = obtenerClaveGuardada();
+            }
+            if (id === "profile-card") {
+                document.getElementById("prof-current-key").value = obtenerClaveGuardada();
+            }
+        }
+
+        cargarDatos();
+    </script>
+</body>
+</html>
