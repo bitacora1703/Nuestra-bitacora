@@ -246,29 +246,29 @@
     <div class="container">
         <div id="active-area">
             <header>
-                <span class="date-tag">Cargando...</span>
-                <h1>Un momento</h1>
+                <span class="date-tag">Cargando...♡</span>
+                <h1>Un momento (⁠ ⁠◜⁠‿⁠◝⁠ ⁠)⁠♡</h1>
             </header>
         </div>
 
         <div class="actions-bar">
-            <button class="link-btn" onclick="togglePanel('new-series-card')">Iniciar nueva serie</button>
+            <button class="link-btn" onclick="togglePanel('new-series-card')">Dejar una nota</button>
             <button class="link-btn" onclick="togglePanel('profile-card')">Cambiar mi nombre, clave o correo</button>
         </div>
 
         <div class="card" id="new-series-card" style="display: none; margin-top: 1rem;">
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;">Iniciar una nueva serie</h3>
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;">Dejar una nueva nota</h3>
             <div class="form-group">
                 <label>Tu clave</label>
                 <input type="password" id="series-key" placeholder="Tu clave">
             </div>
             <div class="form-group">
-                <label>Título o tema de la serie</label>
+                <label>Título</label>
                 <input type="text" id="series-title" placeholder="Ej. Primera nota">
             </div>
             <div class="form-group">
                 <label>Primera nota breve</label>
-                <textarea id="series-text" placeholder="Escribe algo breve..."></textarea>
+                <textarea id="series-text" placeholder="Escribe algo..."></textarea>
             </div>
             <div class="form-group">
                 <label>Foto opcional</label>
@@ -278,7 +278,7 @@
                 <label>Descripción de la foto (opcional)</label>
                 <input type="text" id="series-photo-desc" placeholder="Descripción de la foto">
             </div>
-            <button class="btn" onclick="iniciarSerie()">Iniciar y notificar</button>
+            <button class="btn" onclick="iniciarSerie()">Enviar</button>
             <div class="status-msg" id="series-status"></div>
         </div>
 
@@ -394,7 +394,7 @@
 
         function renderActiva(conv) {
             const area = document.getElementById("active-area");
-            const claveGuardada = obtenerClaveGuardada();
+            const claveGuardada = obtenerClaveGuardada();   
 
             if (!conv) {
                 area.innerHTML = `
@@ -424,7 +424,7 @@
                     </div>
                     <div class="form-group">
                         <label>¿Quieres responder? Escribe aquí</label>
-                        <textarea id="reply-text" placeholder="Escribe tu respuesta o nota breve..."></textarea>
+                        <textarea id="reply-text" placeholder="Escribe una respuesta o nota breve..."></textarea>
                     </div>
                     <div class="form-group">
                         <label>Foto opcional</label>
